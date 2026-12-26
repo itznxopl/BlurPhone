@@ -17,7 +17,7 @@ public class ExampleModClient implements ClientModInitializer {
     public static KeyMapping OPEN_PHONE;
     @Override public void onInitializeClient() {
         OPEN_PHONE = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-            "key.blurphone.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_P, "category.blurphone"));
+            "key.blurphone.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_P, KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_PHONE.consumeClick()) client.setScreen(new PhoneScreen());
         });
